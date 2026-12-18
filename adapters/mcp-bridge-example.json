@@ -1,0 +1,66 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "mcp_url": "https://app.alert-invest.com/api/mcp",
+  "bearer_env": "ALERT_INVEST_BRIDGE_TOKEN",
+  "optional_mcp_key_env": "ALERT_INVEST_MCP_KEY",
+  "ranking_ids": [
+    "picks",
+    "garp-2027",
+    "earnings-divergence",
+    "insiders",
+    "insider-clusters",
+    "fund-moves"
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/v1/bridge/catalog",
+      "tool": "list_rankings"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/bridge/rankings",
+      "tool": "get_top_stocks",
+      "body": {
+        "ranking": "picks"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/bridge/screen",
+      "tool": "screen_stocks",
+      "body": {
+        "ranking": "insiders",
+        "maxPE": 25,
+        "minROIC": 10
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/bridge/cross",
+      "tool": "cross_rankings",
+      "body": {
+        "rankings": [
+          "insiders",
+          "fund-moves"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/bridge/packet",
+      "tool": "get_top_stocks",
+      "body": {
+        "routine": "weekly_6m"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/bridge/packet",
+      "tool": "get_top_stocks",
+      "body": {
+        "routine": "monthly_long_term"
+      }
+    }
+  ]
+}
